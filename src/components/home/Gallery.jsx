@@ -5,6 +5,7 @@ import img2 from "../../assets/images/gallery-2.jpg";
 import img3 from "../../assets/images/gallery-3.jpg";
 import img4 from "../../assets/images/gallery-4.jpg";
 import img5 from "../../assets/images/gallery-5.jpg";
+import img6 from "../../assets/images/gallery-6.jpg";
 
 const images = [
   {
@@ -25,7 +26,11 @@ const images = [
   },
   {
     src: img5,
-    className: "md:col-span-2",
+    className: "",
+  },
+  {
+    src: img6,
+    className: "md:col-span-4",
   },
 ];
 
