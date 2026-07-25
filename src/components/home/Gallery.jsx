@@ -88,12 +88,20 @@ function Gallery() {
                 scale: 1.03,
                 transition: { duration: 0.25 },
               }}
-              className={`group h-full overflow-hidden rounded-3xl shadow-lg ${image.className}`}
+              className={`group overflow-hidden rounded-3xl shadow-lg ${
+                image.className
+              } ${
+                index === 5
+                  ? "h-[300px] sm:h-[360px] md:h-[420px]"
+                  : "h-full"
+              }`}
             >
               <img
                 src={image.src}
                 alt={`Gallery ${index + 1}`}
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                className={`h-full w-full transition duration-700 group-hover:scale-110 ${
+                  index === 5 ? "object-cover" : "object-cover"
+                }`}
               />
             </motion.div>
           ))}

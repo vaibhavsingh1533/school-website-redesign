@@ -59,7 +59,7 @@ function Contact() {
           </p>
         </motion.div>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-2">
+        <div className="mt-16 grid items-start gap-16 lg:grid-cols-[1.15fr_1fr]">
           {/* Left */}
           <motion.div
             variants={fadeLeft}
@@ -67,11 +67,13 @@ function Contact() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
           >
-            <img
-              src={contactImage}
-              alt="Contact"
-              className="h-[320px] w-full rounded-3xl bg-white object-contain shadow-xl sm:h-[400px] lg:h-[550px]"
-            />
+            <div className="overflow-hidden rounded-3xl bg-white p-3 shadow-2xl">
+              <img
+                src={contactImage}
+                alt="Contact"
+                className="w-full rounded-2xl object-contain transition duration-500 hover:scale-[1.02]"
+              />
+            </div>
 
             <motion.div
               className="mt-8 space-y-6"
@@ -92,7 +94,7 @@ function Contact() {
                       scale: 1.02,
                       transition: { duration: 0.2 },
                     }}
-                    className="flex items-start gap-5 rounded-2xl border border-slate-200 p-6 shadow-sm transition hover:shadow-lg"
+                    className="flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-lg"
                   >
                     <div className="rounded-xl bg-[#123458]/10 p-3">
                       <Icon className="text-[#123458]" />
@@ -117,7 +119,7 @@ function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="rounded-3xl bg-slate-50 p-8 shadow-lg"
+            className="rounded-3xl bg-slate-50 p-8 shadow-xl"
           >
             <form className="space-y-6">
               <motion.div variants={fadeUp}>
@@ -153,17 +155,13 @@ function Contact() {
                   rows="6"
                   placeholder="Write your message..."
                   className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-[#123458]"
-                ></textarea>
+                />
               </motion.div>
 
               <motion.button
                 variants={fadeUp}
-                whileHover={{
-                  scale: 1.03,
-                }}
-                whileTap={{
-                  scale: 0.97,
-                }}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 className="w-full rounded-xl bg-[#123458] py-4 font-semibold text-white transition hover:bg-[#0E2740]"
               >
                 Send Message
