@@ -28,14 +28,11 @@ function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white shadow-lg py-2"
-          : "bg-transparent py-4"
+        scrolled ? "bg-white shadow-lg py-3" : "bg-transparent py-5"
       }`}
     >
       <Container>
         <div className="flex items-center justify-between">
-
           {/* Logo */}
           <a
             href="#home"
@@ -44,23 +41,23 @@ function Navbar() {
             DETTROIN
           </a>
 
-          {/* Desktop Menu */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-slate-700 hover:text-[#D4A017] transition font-medium"
+                className="font-medium text-slate-700 transition hover:text-[#D4A017]"
               >
                 {link.name}
               </a>
             ))}
           </nav>
 
-          {/* Enroll Button */}
+          {/* Desktop Button */}
           <a
             href="#admission"
-            className="hidden lg:inline-flex items-center rounded-full bg-[#123458] px-6 py-3 text-white font-semibold hover:bg-[#0f2d47] transition"
+            className="hidden lg:flex items-center justify-center rounded-full bg-[#123458] px-6 py-3 font-semibold text-white hover:bg-[#0f2d47] transition"
           >
             Enroll Now
           </a>
@@ -68,7 +65,8 @@ function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden text-slate-800"
+            className="lg:hidden text-[#123458]"
+            aria-label="Toggle Menu"
           >
             {menuOpen ? <X size={30} /> : <Menu size={30} />}
           </button>
@@ -76,23 +74,24 @@ function Navbar() {
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="lg:hidden mt-5 rounded-2xl bg-white shadow-xl p-6">
+          <div className="lg:hidden mt-5 rounded-2xl bg-white p-6 shadow-xl">
             <div className="flex flex-col gap-5">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="text-slate-700 font-medium"
+                  className="font-medium text-slate-700 hover:text-[#D4A017]"
                 >
                   {link.name}
                 </a>
               ))}
 
+              {/* Mobile Button */}
               <a
                 href="#admission"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl bg-[#123458] text-white text-center py-3 font-semibold"
+                className="rounded-full bg-[#123458] px-6 py-3 text-center font-semibold text-white hover:bg-[#0f2d47] transition"
               >
                 Enroll Now
               </a>
