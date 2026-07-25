@@ -4,6 +4,7 @@ import About from "../components/home/About";
 import Programs from "../components/home/Programs";
 import CampusLife from "../components/home/CampusLife";
 import Gallery from "../components/home/Gallery";
+import Admission from "../components/home/Admission";
 
 function Home() {
   return (
@@ -14,6 +15,7 @@ function Home() {
       <Programs />
       <CampusLife />
       <Gallery />
+      <Admission />
     </>
   );
 }
