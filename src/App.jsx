@@ -1,33 +1,31 @@
-import Button from "./components/common/Button";
-import Container from "./components/common/Container";
-import SectionTitle from "./components/common/SectionTitle";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Gallery from "./pages/Gallery";
+import Admissions from "./pages/Admissions";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50 py-20">
+    <BrowserRouter>
+      <Navbar />
 
-      <Container>
+      <main className="min-h-screen">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/admissions" element={<Admissions />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
 
-        <SectionTitle
-          subtitle="Welcome"
-          title="School Website Redesign"
-        />
-
-        <div className="flex justify-center gap-5">
-
-          <Button>
-            Apply Now
-          </Button>
-
-          <Button type="secondary">
-            Explore
-          </Button>
-
-        </div>
-
-      </Container>
-
-    </div>
+      <Footer />
+    </BrowserRouter>
   );
 }
 
