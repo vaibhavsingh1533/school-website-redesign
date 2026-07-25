@@ -5,6 +5,8 @@ import {
   ShieldCheck,
   Trophy,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeUp, staggerContainer } from "../../utils/animations";
 
 const features = [
   {
@@ -35,10 +37,17 @@ const features = [
 
 function WhyChooseUs() {
   return (
-    <section id="about" className="bg-white py-24">
+    <section id="why-choose-us" className="bg-white py-24">
       <Container>
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-[#D4A017] font-semibold uppercase tracking-[3px]">
+        {/* Heading */}
+        <motion.div
+          className="mx-auto max-w-3xl text-center"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <span className="font-semibold uppercase tracking-[3px] text-[#D4A017]">
             Why Choose Us
           </span>
 
@@ -46,21 +55,33 @@ function WhyChooseUs() {
             Building Bright Futures Every Day
           </h2>
 
-          <p className="mt-6 text-slate-600 leading-8">
+          <p className="mt-6 leading-8 text-slate-600">
             We combine quality education, experienced faculty, modern
             facilities, and a safe learning environment to help every student
             reach their full potential.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((item, index) => {
+        {/* Cards */}
+        <motion.div
+          className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {features.map((item) => {
             const Icon = item.icon;
 
             return (
-              <div
-                key={index}
-                className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#123458] hover:shadow-xl"
+              <motion.div
+                key={item.title}
+                variants={fadeUp}
+                whileHover={{
+                  y: -8,
+                  transition: { duration: 0.2 },
+                }}
+                className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#123458] hover:shadow-xl"
               >
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#123458]/10 transition group-hover:bg-[#123458]">
                   <Icon
@@ -76,10 +97,10 @@ function WhyChooseUs() {
                 <p className="mt-4 leading-7 text-slate-600">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

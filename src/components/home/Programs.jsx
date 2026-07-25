@@ -5,6 +5,8 @@ import {
   GraduationCap,
   Microscope,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeUp, staggerContainer } from "../../utils/animations";
 
 const programs = [
   {
@@ -37,7 +39,14 @@ function Programs() {
   return (
     <section id="programs" className="bg-white py-24">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        {/* Heading */}
+        <motion.div
+          className="mx-auto max-w-3xl text-center"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <span className="font-semibold uppercase tracking-[3px] text-[#D4A017]">
             Academic Programs
           </span>
@@ -50,16 +59,29 @@ function Programs() {
             Our curriculum encourages academic excellence, creativity, and
             practical learning, ensuring every student grows with confidence.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-          {programs.map((program, index) => {
+        {/* Program Cards */}
+        <motion.div
+          className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {programs.map((program) => {
             const Icon = program.icon;
 
             return (
-              <div
-                key={index}
-                className="group rounded-3xl border border-slate-200 bg-slate-50 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#123458] hover:bg-white hover:shadow-xl"
+              <motion.div
+                key={program.title}
+                variants={fadeUp}
+                whileHover={{
+                  y: -8,
+                  scale: 1.02,
+                  transition: { duration: 0.2 },
+                }}
+                className="group rounded-3xl border border-slate-200 bg-slate-50 p-8 transition-all duration-300 hover:border-[#123458] hover:bg-white hover:shadow-xl"
               >
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#123458]/10 transition group-hover:bg-[#123458]">
                   <Icon
@@ -75,10 +97,10 @@ function Programs() {
                 <p className="mt-4 leading-7 text-slate-600">
                   {program.description}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </Container>
     </section>
   );
