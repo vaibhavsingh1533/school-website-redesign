@@ -52,11 +52,11 @@ function Admission() {
 
           {/* Right Side */}
           <div className="overflow-hidden rounded-[30px] shadow-2xl">
-            <img
-              src={admissionImage}
-              alt="Admissions"
-              className="h-[600px] w-full object-cover"
-            />
+           <img
+  src={admissionImage}
+  alt="Admissions"
+  className="w-full rounded-[30px] object-contain bg-white"
+/>
           </div>
         </div>
       </Container>
