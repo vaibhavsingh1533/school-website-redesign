@@ -1,4 +1,6 @@
 import Container from "../common/Container";
+import { motion } from "framer-motion";
+import { fadeUp, staggerContainer } from "../../utils/animations";
 
 import img1 from "../../assets/images/gallery-1.jpg";
 import img2 from "../../assets/images/gallery-2.jpg";
@@ -38,7 +40,14 @@ function Gallery() {
   return (
     <section id="gallery" className="bg-white py-24">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        {/* Heading */}
+        <motion.div
+          className="mx-auto max-w-3xl text-center"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <span className="font-semibold uppercase tracking-[3px] text-[#D4A017]">
             Gallery
           </span>
@@ -51,22 +60,44 @@ function Gallery() {
             Explore our vibrant campus, engaging classrooms, cultural events,
             sports activities, and memorable student experiences.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-4 auto-rows-[220px]">
+        {/* Gallery */}
+        <motion.div
+          className="
+            mt-16
+            grid
+            gap-6
+            grid-cols-1
+            sm:grid-cols-2
+            md:grid-cols-4
+            auto-rows-[260px]
+            sm:auto-rows-[240px]
+            md:auto-rows-[220px]
+          "
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {images.map((image, index) => (
-            <div
+            <motion.div
               key={index}
-              className={`group overflow-hidden rounded-3xl ${image.className}`}
+              variants={fadeUp}
+              whileHover={{
+                scale: 1.03,
+                transition: { duration: 0.25 },
+              }}
+              className={`group h-full overflow-hidden rounded-3xl shadow-lg ${image.className}`}
             >
               <img
                 src={image.src}
                 alt={`Gallery ${index + 1}`}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
               />
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </Container>
     </section>
   );
